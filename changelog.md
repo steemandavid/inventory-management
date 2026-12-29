@@ -167,3 +167,14 @@ Screw heads fell through the base. `screw_d` 2.9 → 2.7, counterbore `head_d` 5
 3.4 mm up to 1 mm, 2.7 mm above, no recesses). The screw now reaches ~3 mm into a screw post (the insert's
 length). If the heads don't fit, try `head_d` 3.6. Copied to `J:\pi-enclosure\`. David is waiting for the
 3D printer.
+
+## 2026-12-29: Site wiped by a website deploy, restored
+
+- **Cause:** on 8 Dec 2026 (22:19-22:21) a blog deploy mirrored the Hugo output to the FTP root with the delete option
+  and no excludes. It removed `/inventory/` and `/verba/api/` (whose `config.php` holds our DB login). The database was untouched.
+- **Restored:** verba API first, then `tools/deploy.sh --config deploy/config.prod.php` (all checks passed).
+  6 items, identical to the 6 Dec backup. Fresh set `inventory_2026-12-29_1926` on LWS and john-ai.
+- **Lost:** only the older sets in `_backups/` on LWS; they still exist on labelpi and john-ai.
+- **Prevention:** website `deploy.py` and the deploy skill no longer delete, site deploys skip the separate apps,
+  and the Claude Code hook `~/.claude/hooks/guard-ftp-delete.sh` blocks uploading mirrors that delete.
+- **Lesson:** the 07:00 stale-backup check did warn, but its warnings only reach the Monday summary mail.
